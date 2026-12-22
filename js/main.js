@@ -291,6 +291,45 @@
       chip.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   });
+
+  /* Каталог скотча: переключение представления и фильтрация по параметрам */
+  $$('[data-catalog-view]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var root = button.closest('.tape-catalog');
+      if (!root) return;
+      var view = button.getAttribute('data-catalog-view');
+      $$('[data-catalog-view]', root).forEach(function (item) {
+        var active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      $$('[data-catalog-panel]', root).forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-catalog-panel') !== view;
+      });
+    });
+  });
+  $$('.tape-filter').forEach(function (filter) {
+    var root = filter.closest('.tape-catalog');
+    if (!root) return;
+    var apply = function () {
+      var selected = {};
+      $$('[data-filter-field]', filter).forEach(function (input) {
+        if (input.checked) (selected[input.getAttribute('data-filter-field')] ||= []).push(input.value);
+      });
+      $$('[data-product]', root).forEach(function (item) {
+        var visible = Object.keys(selected).every(function (field) {
+          return selected[field].indexOf(item.getAttribute('data-' + field)) !== -1;
+        });
+        item.hidden = !visible;
+      });
+    };
+    $$('[data-filter-field]', filter).forEach(function (input) { input.addEventListener('change', apply); });
+    var reset = $('[data-filter-reset]', filter);
+    if (reset) reset.addEventListener('click', function () {
+      $$('[data-filter-field]', filter).forEach(function (input) { input.checked = false; });
+      apply();
+    });
+  });
   $$('[data-demo-submit]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();

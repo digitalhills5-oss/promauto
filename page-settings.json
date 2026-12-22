@@ -1,0 +1,117 @@
+{
+  "screens": {
+    "index.html": {
+      "original": {
+        "kind": "web",
+        "size": "1280x800"
+      }
+    },
+    "Skotch.html": {
+      "original": {
+        "kind": "web",
+        "size": "1280x800"
+      }
+    },
+    "Skotch-prozrachnyi.html": {
+      "original": {
+        "kind": "web",
+        "size": "1280x800"
+      }
+    },
+    "Develiry.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Article.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "basket.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Factory.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Contakts.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "laser.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Product.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Projects.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Service.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Products.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Services.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Tools.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Keys.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "Aboutus.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    },
+    "blog.html": {
+      "original": {
+        "kind": "web",
+        "size": "1365x1085"
+      }
+    }
+  },
+  "devices": [
+    "1365x1085",
+    "390x844"
+  ],
+  "format": "dsh-design-studio/page-settings@1"
+}
