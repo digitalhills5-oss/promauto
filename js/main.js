@@ -313,22 +313,47 @@
     if (!root) return;
     var apply = function () {
       var selected = {};
+      var category = $('[data-catalog-category].is-active', root);
+      var color = category ? category.getAttribute('data-catalog-category') : 'all';
       $$('[data-filter-field]', filter).forEach(function (input) {
         if (input.checked) (selected[input.getAttribute('data-filter-field')] ||= []).push(input.value);
       });
       $$('[data-product]', root).forEach(function (item) {
-        var visible = Object.keys(selected).every(function (field) {
+        var visible = (color === 'all' || item.getAttribute('data-color') === color) && Object.keys(selected).every(function (field) {
           return selected[field].indexOf(item.getAttribute('data-' + field)) !== -1;
         });
         item.hidden = !visible;
       });
     };
+    $$('[data-catalog-category]', root).forEach(function (button) {
+      button.addEventListener('click', function () {
+        $$('[data-catalog-category]', root).forEach(function (item) {
+          var active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        apply();
+      });
+    });
     $$('[data-filter-field]', filter).forEach(function (input) { input.addEventListener('change', apply); });
     var reset = $('[data-filter-reset]', filter);
     if (reset) reset.addEventListener('click', function () {
       $$('[data-filter-field]', filter).forEach(function (input) { input.checked = false; });
       apply();
     });
+  });
+  $$('[data-filter-toggle]').forEach(function (toggle) {
+    var root = toggle.closest('.tape-catalog');
+    var filter = root && $('.tape-filter', root);
+    if (!filter) return;
+    var setOpen = function (open) {
+      filter.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.classList.toggle('is-active', open);
+    };
+    toggle.addEventListener('click', function () { setOpen(filter.hidden); });
+    var close = $('[data-filter-close]', filter);
+    if (close) close.addEventListener('click', function () { setOpen(false); });
   });
   $$('[data-demo-submit]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
