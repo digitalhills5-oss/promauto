@@ -709,6 +709,18 @@
     $('[data-qty-plus]', qty).addEventListener('click', function () { set((parseInt(input.value, 10) || min) + 1); });
     input.addEventListener('change', function () { set(parseInt(input.value, 10) || min); });
   });
+  var tapeWholesaleOrder = $('[data-tape-wholesale-order]');
+  if (tapeWholesaleOrder) {
+    tapeWholesaleOrder.addEventListener('click', function () {
+      var qtyInput = $('#tape-wholesale-qty');
+      var question = $('#tape-faq-question');
+      if (!qtyInput || !question) return;
+      var amount = Math.max(1, Math.min(999, parseInt(qtyInput.value, 10) || 1));
+      qtyInput.value = amount;
+      var prefix = 'Оптовый заказ прозрачного скотча: ';
+      if (!question.value.trim() || question.value.indexOf(prefix) === 0) question.value = prefix + amount + ' шт.';
+    });
+  }
   $$('[data-cart-remove]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var item = btn.closest('[data-cart-item]');
